@@ -1,0 +1,154 @@
+{ lib, ... }:
+{
+  programs.zellij.settings.keybinds.shared_except = 
+    # Move Mode
+    {
+      _args = ["locked" "move"];
+      _children = [
+        {
+          bind._args = ["Ctrl h"];
+          bind._children = [
+            { SwitchToMode._args = ["move"]; }
+          ];
+        }
+      ];
+    };
+
+  programs.zellij.settings.keybinds.shared_except =
+    # Session Mode
+    {
+      _args = ["locked" "session"];
+      _children = [ 
+        {
+          bind._args = ["Ctrl o"];
+          bind._children = [
+            { SwitchToMode._args = ["session"]; }
+          ];
+        }
+      ];
+    };
+
+  programs.zellij.settings.keybinds.shared_except =
+    # Scroll Mode
+    {
+      _args = ["locked" "scroll" "search"];
+      _children = [ 
+        {
+          bind._args = ["Ctrl s"];
+          bind._children = [
+            { SwitchToMode._args = ["scroll"]; }
+          ];
+        }
+      ];
+    };
+
+    # Tab Mode
+    programs.zellij.settings.keybinds.shared_except =
+    {
+      _args = ["locked" "tab"];
+      _children = [ 
+        {
+          bind._args = ["Ctrl t"];
+          bind._children = [
+            { SwitchToMode._args = ["tab"]; }
+          ];
+        }
+      ];
+    };
+
+    # Pane Mode
+    programs.zellij.settings.keybinds.shared_except =
+    {
+      _args = ["locked" "pane"];
+      _children = [ 
+        {
+          bind._args = ["Ctrl p"];
+          bind._children = [
+            { SwitchToMode._args = ["pane"]; }
+          ];
+        }
+      ];
+    };
+
+    # Resize Mode
+    programs.zellij.settings.keybinds.shared_except =
+    {
+      _args = ["locked" "resize"];
+      _children = [ 
+        {
+          bind._args = ["Ctrl n"];
+          bind._children = [
+            { SwitchToMode._args = ["resize"]; }
+          ];
+        }
+      ];
+    };
+
+    # Normal Mode
+    programs.zellij.settings.keybinds.shared_except =
+    {
+      _args = ["normal" "locked" "entersearch"];
+      _children = [ 
+        {
+          bind._args = ["enter"];
+          bind._children = [
+            { SwitchToMode._args = ["normal"]; }
+          ];
+        }
+      ];
+    };
+
+    programs.zellij.settings.keybinds.shared_except =
+    {
+      _args = ["normal" "locked" "entersearch" "renametab" "renamepane"];
+      _children = [ 
+        {
+          bind._args = ["esc"];
+          bind._children = [
+            { SwitchToMode._args = ["normal"]; }
+          ];
+        }
+      ];
+    };
+
+  programs.zellij.settings.keybinds.shared_among =
+    # Normal Mode
+    {
+      _args = ["pane"];
+      _children = [ 
+        {
+          bind._args = ["x"];
+          bind._children = [
+            { SwitchToMode._args = ["normal"]; }
+          ];
+        }
+      ];
+    }
+
+    programs.zellij.settings.keybinds.shared_except =
+    {
+      _args = ["renametab" "renamepane"];
+      _children = [ 
+        {
+          bind._args = ["Ctrl c"];
+          bind._children = [
+            { SwitchToMode._args = ["normal"]; }
+          ];
+        }
+      ];
+    };
+
+    programs.zellij.settings.keybinds.shared_except =
+    # Session Mode
+    {
+      _args = ["session"];
+      _children = [ 
+        {
+          bind._args = ["d"];
+          bind._children = [
+            { Detach = {}; }
+          ];
+        }
+      ];
+    };
+}

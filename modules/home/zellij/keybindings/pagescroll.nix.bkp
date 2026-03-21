@@ -1,0 +1,111 @@
+{ lib, ... }:
+{
+  programs.zellij.settings.keybinds.shared_among = {
+    _keys = ["scroll" "search"];
+    _children = [
+      # Arrow Keys
+      {
+        bind._args = ["left"];
+        bind._children = [
+          { PageScrollUp = {}; }
+        ];
+      }
+      {
+        bind._args = ["down"];
+        bind._children = [ 
+          { ScrollDown = {}; }
+        ];
+      }
+      {
+        bind._args = ["up"];
+        bind._children = [ 
+          { ScrollUp = {}; }
+        ];
+      }
+      {
+        bind._args = ["right"];
+        bind._children = [ 
+          { PageScrollDown = {}; }
+        ];
+      }
+
+      # Normal Keys
+      {
+        bind._args = ["h"];
+        bind._children = [ 
+          { PageScrollUp = {}; }
+        ];
+      }
+      {
+        bind._args = ["j"];
+        bind._children = [ 
+          { ScrollDown = {}; }
+        ];
+      }
+      {
+        bind._args = ["k"];
+        bind._children = [ 
+          { ScrollUp = {}; }
+        ];
+      }
+      {
+        bind._args = ["l"];
+        bind._children = [ 
+          { PageScrollDown = {}; }
+        ];
+      }
+ 
+      # Special Keys
+      {
+        bind._args = ["PageDown"];
+        bind._children = [ 
+          { PageScrollDown = {}; }
+        ];
+      }
+      {
+        bind._args = ["PageUp"];
+        bind._children = [ 
+          { PageScrollUp = {}; }
+        ];
+      }
+      {
+        bind._args = ["d"];
+        bind._children = [ 
+          { HalfPageScrollDown = {}; }
+        ];
+      }
+      {
+        bind._args = ["u"];
+        bind._children = [ 
+          { HalfPageScrollUp = {}; }
+        ];
+      }
+
+      # Key Combinations
+      {
+        bind._args = ["Ctrl f"];
+        bind._children = [ 
+          { PageScrollDown = {}; }
+        ];
+      }
+      {
+        bind._args = ["Ctrl b"];
+        bind._children = [ 
+          { PageScrollUp = {}; }
+        ];
+      }
+
+      # Switch Mode
+      {
+        bind._args = ["Ctrl c"];
+        bind._children = [ 
+          { ScrollToBottom = {}; }
+          { SwitchToMode._args = ["normal"]; }
+        ];
+      }
+
+    ];
+
+  };
+
+}

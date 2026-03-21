@@ -1,0 +1,86 @@
+{ lib, ... }:
+{
+  programs.zellij.settings.keybinds.shared_except = {
+    _args = ["locked"];
+    _children = [
+      # Resizing
+      {
+        bind._args = ["Alt +"];
+        bind._children = [
+          { Resize._args = ["Increase"]; }
+        ];
+      }
+      {
+        bind._args = ["Alt -"];
+        bind._children = [
+          { Resize._args = ["Decrease"]; }
+        ];
+      }
+      {
+        bind._args = ["Alt ="];
+        bind._children = [
+          { Resize._args = ["Increase"]; }
+        ];
+      }
+
+      # Pane
+      {
+        bind._args = ["Alt f"];
+        bind._children = [
+          { ToggleFloatingPanes = {}; }
+        ];
+      }
+      {
+        bind._args = ["Alt n"];
+        bind._children = [
+          { NewPane = {}; }
+        ];
+      }
+
+      # Layout
+      {
+        bind._args = ["Alt i"];
+        bind._children = [
+          { PreviousSwapLayout = {}; }
+        ];
+      }
+      {
+        bind._args = ["Alt n"];
+        bind._children = [
+          { NextSwapLayout = {}; }
+        ];
+      }
+
+      # Tabs
+      {
+        bind._args = ["Alt ["];
+        bind._children = [
+          { GoToPreviousTab = {}; }
+        ];
+      }
+      {
+        bind._args = ["Alt ]"];
+        bind._children = [
+          { GoToNextTab = {}; }
+        ];
+      }
+
+      # Switch Mode
+      {
+        bind._args = ["Ctrl g"];
+        bind._children = [
+          { SwitchToMode = ["locked"]; }
+        ];
+      }
+      {
+        bind._args = ["Ctrl q"];
+        bind._children = [
+          { Quit = {}; }
+        ];
+      }
+
+    ];
+
+  };
+
+}

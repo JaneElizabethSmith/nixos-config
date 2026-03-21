@@ -1,0 +1,9 @@
+# .sops.yaml
+
+keys:
+  - &primary age13j9lxgygsw3j3sqh29jzupxr92vkf72ezyvnw96qxtqxdf8kppjsqv05js
+creation_rules:
+  - path_regex: secrets/secrets.yaml$
+    key_groups:
+    - age:
+      - *primary
