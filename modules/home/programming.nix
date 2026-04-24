@@ -18,7 +18,6 @@
     # Kcl-lang
     kcl
     # Tools
-    qwen-code
     dioxus-cli
   ];
 }
