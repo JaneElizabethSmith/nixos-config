@@ -18,6 +18,7 @@
     # Kcl-lang
     kcl
     # Tools
+    opencode
     dioxus-cli
   ];
 }
