@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./utilities.nix # system tools
     ./browser.nix # browser
     ./torrent.nix # torrenting
     ./media.nix # media players
