@@ -1,6 +1,6 @@
-{ pkgs-stable, ... }:
+{ pkgs, ... }:
 {
   home.packages = [
-    pkgs-stable.anytype
+    pkgs.anytype
   ];
 }
