@@ -7,6 +7,6 @@ in
   home.packages = [ nu_plugin_nuplot ];
 
   programs.nushell.plugins = [
-    nu_plugin_nuplot
+    #nu_plugin_nuplot
   ];
 }
