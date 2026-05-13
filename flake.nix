@@ -61,10 +61,18 @@
       nixosConfigurations = {
         desktop = nixpkgs.lib.nixosSystem {
           inherit system;
+
           modules = [
-            { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
+            {
+              nixpkgs.overlays = [
+                inputs.rust-overlay.overlays.default
+                # Below is temporary fix for failing lutris build
+                (_: prev: { openldap = prev.openldap.overrideAttrs { doCheck = !prev.stdenv.hostPlatform.isi686; }; })
+              ];
+            }
             ./hosts/desktop
           ];
+
           specialArgs = {
             host = "desktop";
             inherit
