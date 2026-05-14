@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  kusion = pkgs.callPackage ../../pkgs/kusion/default.nix { };
+in
 {
   home.packages = with pkgs; [
     # Nix-lang
@@ -17,6 +20,7 @@
     rye
     # Kcl-lang
     kcl
+    kusion
     # Tools
     opencode
     dioxus-cli
