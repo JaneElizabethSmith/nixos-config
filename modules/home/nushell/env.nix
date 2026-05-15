@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, config, ... }:
 {
   programs.nushell.environmentVariables = {
     ENV_CONVERSIONS.PATH = {
@@ -6,5 +6,6 @@
       to_string = lib.hm.nushell.mkNushellInline "{|v| $v | str join (char esep) }";
     };
     EDITOR = "hx";
+    KUBECONFIG = "${config.home.homeDirectory}/.kube/config";
   };
 }

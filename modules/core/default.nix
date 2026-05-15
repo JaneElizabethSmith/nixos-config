@@ -18,5 +18,6 @@
     ./fonts.nix # fonts
     ./plasma.nix # desktop environment
     ./virtualization.nix # virtual machine management
+    ./kubernetes.nix # containerization & orchestration
   ];
 }
