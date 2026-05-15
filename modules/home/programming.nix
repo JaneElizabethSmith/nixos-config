@@ -20,6 +20,7 @@ in
     rye
     # Kcl-lang
     kcl
+    kcl-language-server
     kusion
     # Tools
     opencode

@@ -221,7 +221,40 @@
           unit = "    ";
         };
       }
+      {
+        name = "kcl";
+        scope = "source.k";
+
+        file-types = [
+          "kcl"
+          { glob = "*.k"; }
+        ];
+
+        roots = [
+          "kcl.mod"
+          "kcl.yaml"
+        ];
+
+        language-servers = [
+          "kcl-lsp"
+        ];
+      }
+      {
+        name = "toml";
+
+        file-types = [
+          "toml"
+          { glob = "*.toml"; }
+          { glob = "*.mod"; }
+        ];
+      }
     ];
+
+    language-server = {
+      kcl-lsp = {
+        command = "kcl-language-server";
+      };
+    };
   };
 
   programs.helix.themes = {
