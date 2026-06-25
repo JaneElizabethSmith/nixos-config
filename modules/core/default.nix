@@ -7,6 +7,7 @@
     ./network.nix # network
     ./secret.nix # system-wide secrets
     ./drive.nix # network drive
+    ./bluetooth.nix # bluetooth
     ./pipewire.nix # audio
     ./print.nix # printer
     ./program.nix # default system utilities
