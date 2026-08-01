@@ -1,4 +1,4 @@
-{ pkgs-stable, ... }:
+{ pkgs, ... }:
 {
-  home.packages = with pkgs-stable; [ webcord ];
+  home.packages = with pkgs; [ webcord ];
 }
