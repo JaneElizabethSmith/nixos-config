@@ -1,4 +1,4 @@
-{ pkgs-stable, ... }:
+{ pkgs, ... }:
 {
-  home.packages = with pkgs-stable; [ anki ];
+  home.packages = with pkgs; [ anki ];
 }
