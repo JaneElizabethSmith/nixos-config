@@ -17,12 +17,12 @@
     enable = true;
     settings.sections = {
       "/home/${username}/Drive" = {
-        # see settings at https://kb.mailbox.org/en/private/drive/the-drive-under-linux-how-to-set-it-up/#modify-the-configuration-file-etcdavfs2davfs2conf
+        # see settings at https://kb.mailbox.org/en/private/drive/webdav-for-linux/
         if_match_bug = true;
         use_locks = false;
-        cache_size = 1;
+        cache_size = 50;
         table_size = 4096;
-        delay_upload = true;
+        delay_upload = 10;
         gui_optimize = true;
         buf_size = 64;
       };
@@ -41,7 +41,7 @@
       wants = [ "network-online.target" ];
       what = "https://dav.mailbox.org/servlet/webdav.infostore/Userstore";
       where = "/home/${username}/Drive";
-      options = "x-systemd.automount,uid=1000,gid=1000,file_mode=0664,dir_mode=2775";
+      options = "rw,uid=1000,gid=1000,file_mode=0664,dir_mode=0775";
       type = "davfs";
     }
   ];
