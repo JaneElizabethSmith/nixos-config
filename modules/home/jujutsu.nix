@@ -69,7 +69,6 @@
     };
 
     git = {
-      sign-on-push = true;
       auto-local-bookmark = false;
       track-default-bookmark-on-clone = true;
       abandon-unreachable-commits = true;
@@ -106,6 +105,7 @@
     # === REVSETS & FILESETS
     # ===========================================
     revsets = {
+      git-sign-on-push = "~signed() & mine()";
       log = "stack(mine() | @) | trunk() | @";
       log-graph-prioritize = "coalesce(megamerge(), trunk())";
     };

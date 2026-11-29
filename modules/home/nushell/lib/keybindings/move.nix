@@ -75,8 +75,8 @@
     event = lib.hm.nushell.mkNushellInline ''
       {
         until: [
-          { send: historyhintwordcomplete };
-          { send: movewordright }
+          { send: historyhintwordcomplete }
+          { edit: movewordright }
         ]
       }
     '';
@@ -104,8 +104,8 @@
     event = lib.hm.nushell.mkNushellInline ''
       {
         until: [
-          { send: historyhintcomplete };
-          { send: movetolineend }
+          { send: historyhintcomplete }
+          { edit: movetolineend }
         ]
       }
     '';

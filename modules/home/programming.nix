@@ -17,7 +17,6 @@ in
     uv
     ruff
     ty
-    rye
     # Kcl-lang
     kcl
     kcl-language-server

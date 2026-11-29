@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
@@ -70,6 +70,25 @@
                 (_: prev: {
                   openldap = prev.openldap.overrideAttrs { doCheck = !prev.stdenv.hostPlatform.isi686; };
                 })
+                # Below is temporary fix for failing anytype build
+                (final: prev: {
+                  tantivy-go = prev.tantivy-go.overrideAttrs (oa: {
+                    nativeBuildInputs = oa.nativeBuildInputs ++ [ prev.llvmPackages.llvm ];
+
+                    postInstall = ''
+                      llvm-objcopy --remove-section=.llvmbc --remove-section=.llvmcmd $out/lib/libtantivy_go.a
+                    '';
+                  });
+                })
+                # Below is temporary fix for failing wechat build
+                (_: prev: {
+                  wechat = prev.wechat.overrideAttrs (_: {
+                    src = prev.fetchurl {
+                      url = "https://web.archive.org/web/20261120133510id_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
+                      hash = "sha256-oNuMru6NHmz+CqXOWHECcPjXSpD/SSD1Oj/CKqCVb+k=";
+                    };
+                  });
+                })                
               ];
             }
             ./hosts/desktop
