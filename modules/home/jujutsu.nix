@@ -1,4 +1,10 @@
-{ username, pkgs, ... }:
+{ username, pkgs, inputs, ... }:
+let
+  # Upstream oyui flake is missing the oniguruma dependency required by syntect.
+  oyui = inputs.oyui.packages.${pkgs.stdenv.hostPlatform.system}.oyui.overrideAttrs (old: {
+    buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.oniguruma ];
+  });
+in
 {
   home.packages = with pkgs; [
     jujutsu
@@ -6,7 +12,299 @@
     jjui
     difftastic
     mergiraf
+    oyui
   ];
+
+  home.file.".config/oyui/gruvbox-material-hard.tmTheme".text = ''
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <plist version="1.0">
+    <dict>
+      <key>name</key>
+      <string>Gruvbox Material Hard Dark</string>
+      <key>author</key>
+      <string>Gruvbox Material palette</string>
+      <key>colorSpaceName</key>
+      <string>sRGB</string>
+      <key>settings</key>
+      <array>
+        <dict>
+          <key>settings</key>
+          <dict>
+            <key>background</key><string>#1D2021</string>
+            <key>foreground</key><string>#D4BE98</string>
+            <key>caret</key><string>#D4BE98</string>
+            <key>invisibles</key><string>#7C6F64</string>
+            <key>lineHighlight</key><string>#32302F</string>
+            <key>selection</key><string>#32302F</string>
+            <key>selectionForeground</key><string>#DDC7A1</string>
+            <key>gutterForeground</key><string>#7C6F64</string>
+            <key>guide</key><string>#3C3836</string>
+            <key>activeGuide</key><string>#504945</string>
+            <key>findHighlight</key><string>#D8A657</string>
+            <key>findHighlightForeground</key><string>#1D2021</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Comments</string>
+          <key>scope</key><string>comment, punctuation.definition.comment</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#928374</string>
+            <key>fontStyle</key><string>italic</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Keywords</string>
+          <key>scope</key><string>keyword, storage.type, storage.modifier, keyword.control, keyword.other</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#EA6962</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Operators</string>
+          <key>scope</key><string>keyword.operator, punctuation.operator</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#E78A4E</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Strings</string>
+          <key>scope</key><string>string, punctuation.definition.string</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#A9B665</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Escapes</string>
+          <key>scope</key><string>constant.character.escape, constant.character.escaped</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#E78A4E</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Constants and Numbers</string>
+          <key>scope</key><string>constant.numeric, constant.language, constant.character, constant.other, support.constant</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#D3869B</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Functions</string>
+          <key>scope</key><string>entity.name.function, support.function, variable.function, meta.function-call</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#89B482</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Types</string>
+          <key>scope</key><string>entity.name.type, entity.name.class, entity.other.inherited-class, support.type, support.class</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#D8A657</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Variables and Parameters</string>
+          <key>scope</key><string>variable, variable.parameter, support.variable</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#7DAEA3</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Tags</string>
+          <key>scope</key><string>entity.name.tag, punctuation.definition.tag</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#EA6962</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Attributes and Properties</string>
+          <key>scope</key><string>entity.other.attribute-name, support.type.property-name, meta.property-name, meta.object-literal.key</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#A9B665</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Namespaces and Modules</string>
+          <key>scope</key><string>entity.name.module, entity.name.namespace</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#E78A4E</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Punctuation</string>
+          <key>scope</key><string>punctuation, meta.brace, meta.delimiter, meta.separator</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#A89984</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Headings</string>
+          <key>scope</key><string>markup.heading, entity.name.section</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#A9B665</string>
+            <key>fontStyle</key><string>bold</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Bold</string>
+          <key>scope</key><string>markup.bold</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#E78A4E</string>
+            <key>fontStyle</key><string>bold</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Italic</string>
+          <key>scope</key><string>markup.italic</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#EA6962</string>
+            <key>fontStyle</key><string>italic</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Inline Code</string>
+          <key>scope</key><string>markup.raw, markup.raw.inline</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#D8A657</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Quotes</string>
+          <key>scope</key><string>markup.quote</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#D3869B</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Lists</string>
+          <key>scope</key><string>markup.list</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#7DAEA3</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Links</string>
+          <key>scope</key><string>string.other.link, constant.other.reference.link</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#89B482</string>
+            <key>fontStyle</key><string>underline</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Invalid</string>
+          <key>scope</key><string>invalid, invalid.illegal</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#1D2021</string>
+            <key>background</key><string>#EA6962</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Diff Added</string>
+          <key>scope</key><string>markup.inserted, punctuation.definition.inserted</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#A9B665</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Diff Deleted</string>
+          <key>scope</key><string>markup.deleted, punctuation.definition.deleted</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#EA6962</string>
+          </dict>
+        </dict>
+
+        <dict>
+          <key>name</key><string>Diff Changed</string>
+          <key>scope</key><string>markup.changed, punctuation.definition.changed</string>
+          <key>settings</key>
+          <dict>
+            <key>foreground</key><string>#D8A657</string>
+          </dict>
+        </dict>
+      </array>
+    </dict>
+    </plist>
+  '';
+
+  home.file.".config/oyui/config.rn".text = ''
+    pub fn config() {
+      theme::set("path:/home/${username}/.config/oyui/gruvbox-material-hard.tmTheme");
+
+      theme::bg::set("#1D2021");
+      theme::fg::set("#D4BE98");
+      theme::cursor_bg::set("#32302F");
+
+      theme::dim::set("#928374");
+      theme::unstaged::set("#A89984");
+      theme::staged::set("#A9B665");
+      theme::partial::set("#D8A657");
+      theme::dir::set("#7DAEA3");
+      theme::cmd::set("#D3869B");
+
+      theme::add_fg::set("#A9B665");
+      theme::del_fg::set("#EA6962");
+      theme::add_bg::set("#32361A");
+      theme::del_bg::set("#3C1F1E");
+
+      theme::char_trailing_space_fg::set("#7C6F64");
+      theme::char_tab_fg::set("#7C6F64");
+      theme::char_scroll_fg::set("#7C6F64");
+      theme::char_hunk_split_color::set("#928374");
+      theme::char_line_split_color::set("#7C6F64");
+
+      theme::file_change_highlight::set(LineHighlightMode::Solid);
+      theme::file_change_highlight_opacity::set(1.0);
+      theme::file_staged_highlight::set(LineHighlightMode::Gradient(0.05));
+      theme::file_staged_highlight_opacity::set(0.10);
+      theme::tree_progressive_change_dim::set(false);
+    }
+  '';
 
   programs.jujutsu.enable = true;
   programs.jjui.enable = true;
@@ -32,6 +330,8 @@
       revsets-use-glob-by-default = true;
 
       editor = "hx";
+      diff-editor = "oyui";
+      diff-instructions = false;
       diff-formatter = "difft";
       merge-editor = "mergiraf";
     };
@@ -59,6 +359,15 @@
         ];
         merge-conflict-exit-codes = [ 1 ];
         conflict-marker-style = "git";
+      };
+
+      oyui = {
+        program = "oyui";
+        edit-args = [
+          "diff"
+          "$left"
+          "$right"
+        ];
       };
     };
 

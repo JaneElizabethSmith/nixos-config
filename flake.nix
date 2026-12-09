@@ -35,6 +35,12 @@
       };
     };
 
+    oyui = {
+      url = "github:emilien-jegou/oyui";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
+
     sonora.url = "github:sonorahq/sonora";
 
   };
