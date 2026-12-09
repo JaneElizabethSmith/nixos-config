@@ -119,7 +119,22 @@
       OfferToSaveLoginsDefault = false;
       PasswordManagerEnabled = false;
       PrintingEnabled = true;
-      SanitizeOnShutdown = true;
+      SanitizeOnShutdown = {
+        Cache = true;
+        Cookies = true;
+        Downloads = true;
+        FormData = true;
+        History = true;
+        Locked = true;
+        OfflineApps = true;
+        Sessions = true;
+        SiteSettings = true;
+
+        Exceptions = [
+          "https://kagi.com"
+          "https://assistant.kagi.com/"
+        ];
+      };
       SearchSuggestEnabled = true;
       SkipTermsOfUse = true;
       TranslateEnabled = false;
