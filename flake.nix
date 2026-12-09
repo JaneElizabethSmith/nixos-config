@@ -35,6 +35,8 @@
       };
     };
 
+    sonora.url = "github:sonorahq/sonora";
+
   };
 
   outputs =

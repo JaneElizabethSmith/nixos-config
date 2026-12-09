@@ -5,6 +5,7 @@
     ./browser.nix # browser
     ./torrent.nix # torrenting
     ./media.nix # media players
+    ./sonara.nix # music streaming
     ./gaming.nix # gaming-related packages
     ./study.nix # study-related packages
     ./programming.nix # programming-related packages
