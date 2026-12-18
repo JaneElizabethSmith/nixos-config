@@ -16,10 +16,6 @@
       appId = "org.cryptomator.Cryptomator";
       origin = "flathub";
     }
-    {
-      appId = "org.kde.kontact";
-      origin = "flathub";
-    }
   ];
 
   services.flatpak.overrides = {

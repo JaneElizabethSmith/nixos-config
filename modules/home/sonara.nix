@@ -5,7 +5,7 @@
   programs.sonora = {
     enable = true;
     settings = {
-      provider = "youtube";
+      general.provider = "youtube";
       appearance.theme = "dark";
     };
   };
